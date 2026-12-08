@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
+
         // Lets the Blade UI call the REST API with its session cookie (Sanctum SPA mode)
         // while external clients keep using Bearer tokens.
         $middleware->statefulApi();
