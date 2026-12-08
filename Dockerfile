@@ -7,7 +7,7 @@ COPY resources ./resources
 COPY vite.config.js ./
 RUN npm run build
 
-FROM php:8.3-cli
+FROM php:8.4-cli
 RUN apt-get update && apt-get install -y --no-install-recommends git unzip libzip-dev libicu-dev libonig-dev libxml2-dev \
     && docker-php-ext-install pdo_mysql zip intl bcmath mbstring \
     && rm -rf /var/lib/apt/lists/*
